@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaTasks | Professional To-Do List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-orb orb-one" aria-hidden="true"></div>
+  <div class="bg-orb orb-two" aria-hidden="true"></div>
+  <div class="bg-grid" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <h1>NovaTasks</h1>
+        <p>Organize your day with clarity and momentum.</p>
+      </div>
+      <button id="themeToggle" class="icon-btn ripple-btn" aria-label="Toggle dark or light mode">
+        <i class="ri-moon-clear-line"></i>
+      </button>
+    </header>
+
+    <main class="todo-card" aria-labelledby="todo-title">
+      <h2 id="todo-title" class="sr-only">To-Do List</h2>
+
+      <form id="taskForm" class="task-form" autocomplete="off">
+        <label for="taskInput" class="sr-only">Add task</label>
+        <div class="input-wrap">
+          <i class="ri-quill-pen-line"></i>
+          <input
+            id="taskInput"
+            name="task"
+            type="text"
+            maxlength="120"
+            placeholder="What should you focus on next?"
+            required
+          />
+          <span class="input-glow" aria-hidden="true"></span>
+        </div>
+        <button id="submitButton" type="submit" class="primary-btn ripple-btn">
+          <i class="ri-add-line"></i>
+          <span>Add Task</span>
+        </button>
+      </form>
+
+      <section class="stats" aria-label="Task statistics">
+        <article>
+          <p>Total</p>
+          <strong id="totalCount">0</strong>
+        </article>
+        <article>
+          <p>Completed</p>
+          <strong id="completedCount">0</strong>
+        </article>
+        <article>
+          <p>Remaining</p>
+          <strong id="remainingCount">0</strong>
+        </article>
+      </section>
+
+      <section class="toolbar" aria-label="Task actions and filters">
+        <div class="filter-group" role="tablist" aria-label="Task filters">
+          <button class="filter-btn active ripple-btn" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button class="filter-btn ripple-btn" data-filter="pending" role="tab" aria-selected="false">Pending</button>
+          <button class="filter-btn ripple-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+        </div>
+        <button id="clearCompletedBtn" class="ghost-btn ripple-btn">
+          <i class="ri-broom-line"></i>
+          <span>Clear Completed</span>
+        </button>
+      </section>
+
+      <section class="task-section" aria-live="polite">
+        <ul id="taskList" class="task-list"></ul>
+
+        <div id="emptyState" class="empty-state">
+          <div class="empty-illustration" aria-hidden="true">
+            <i class="ri-checkbox-circle-line"></i>
+          </div>
+          <h3>No tasks yet</h3>
+          <p>Add your first task and start building momentum.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <aside id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

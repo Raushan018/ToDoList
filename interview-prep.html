@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List Project Interview Preparation</title>
+  <style>
+    :root {
+      --ink: #1b1f2a;
+      --muted: #4b5567;
+      --line: #d8dce5;
+      --accent: #2f6bff;
+      --paper: #ffffff;
+      --soft: #f6f8fc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background: var(--soft);
+      line-height: 1.5;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 28px auto;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 10px 24px rgba(10, 24, 56, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.8rem;
+      color: var(--ink);
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .meta div {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px 12px;
+      background: #fbfcff;
+    }
+
+    .meta p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .meta strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 0.95rem;
+    }
+
+    .qa {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .q {
+      margin: 0;
+      font-weight: 700;
+      color: #132448;
+      font-size: 1rem;
+    }
+
+    .a {
+      margin: 7px 0 0;
+      color: #223149;
+      font-size: 0.95rem;
+    }
+
+    .key {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.76rem;
+      color: #fff;
+      background: var(--accent);
+      border-radius: 999px;
+      padding: 3px 9px;
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    .footer-note {
+      margin-top: 26px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      .page {
+        margin: 12px;
+        padding: 16px;
+      }
+
+      .meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 14mm;
+      }
+
+      html,
+      body {
+        background: #fff;
+      }
+
+      .page {
+        border: 0;
+        box-shadow: none;
+        margin: 0;
+        max-width: none;
+        padding: 0;
+      }
+
+      .qa {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>To-Do List Project Interview Preparation</h1>
+    <p class="subtitle">20 important interview questions with concise model answers for your HTML, CSS, and Vanilla JavaScript project.</p>
+
+    <section class="meta" aria-label="Document details">
+      <div>
+        <p>Project</p>
+        <strong>Modern To-Do Web App</strong>
+      </div>
+      <div>
+        <p>Tech Stack</p>
+        <strong>HTML, CSS, Vanilla JS</strong>
+      </div>
+      <div>
+        <p>Prepared On</p>
+        <strong>April 5, 2026</strong>
+      </div>
+    </section>
+
+    <section class="qa">
+      <p class="q">1. Why did you choose Vanilla JavaScript instead of a framework? <span class="badge">Core</span></p>
+      <p class="a">I used Vanilla JS to prove strong fundamentals in DOM manipulation, event handling, and state management without relying on abstractions. This also keeps the app lightweight and easier for beginners to understand.</p>
+      <p class="key">Key point: Demonstrates first-principles engineering and reduced bundle complexity.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">2. How is application state managed in this project?</p>
+      <p class="a">The primary state is a tasks array in JavaScript. Every task has id, text, completed, and createdAt fields. UI rendering is derived from this array, and updates are done through dedicated functions for add, edit, toggle, delete, and reorder.</p>
+      <p class="key">Key point: Single source of truth with predictable updates.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">3. How did you make the app persistent across page reloads? <span class="badge">Important</span></p>
+      <p class="a">I used localStorage with JSON serialization. After each state change, tasks are stored using JSON.stringify. On load, the app restores with JSON.parse and falls back safely if storage data is missing or corrupted.</p>
+      <p class="key">Key point: Stateless reload experience and robust fallback handling.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">4. How does task filtering work (All, Completed, Pending)?</p>
+      <p class="a">A currentFilter variable tracks the active filter. getFilteredTasks returns a transformed list based on this value. The render function always displays filtered tasks while statistics use the full tasks array.</p>
+      <p class="key">Key point: Separation between display logic and global metrics.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">5. How do you avoid repetitive DOM updates and keep rendering clean?</p>
+      <p class="a">I centralized UI updates in one render function and called it after each state mutation. This keeps logic consistent and prevents scattered manual updates that can cause visual or data mismatches.</p>
+      <p class="key">Key point: Clear render cycle improves maintainability.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">6. What approach did you use for editing tasks?</p>
+      <p class="a">When edit is clicked, the task text is loaded into the input and an editingTaskId is set. On submit, the app checks editing mode and updates that specific task instead of creating a new one. After saving, edit mode resets.</p>
+      <p class="key">Key point: Shared form with conditional submit behavior.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">7. How did you implement completion toggling and visual feedback?</p>
+      <p class="a">The task object has a completed boolean. Toggling flips this value, persists state, and rerenders. CSS applies line-through style and icon color changes based on the completed class.</p>
+      <p class="key">Key point: Data-driven UI state and instant visual confirmation.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">8. How are task counts calculated?</p>
+      <p class="a">The app derives counts from the tasks array: total is array length, completed is filtered count, and remaining is total minus completed. These values are recomputed on each render to remain accurate.</p>
+      <p class="key">Key point: Derived metrics prevent stale counters.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">9. How did you ensure user input safety?</p>
+      <p class="a">I sanitize displayed task text using an escapeHtml helper before injecting into HTML. This prevents interpretation of user-provided tags and reduces XSS risk from stored task content.</p>
+      <p class="key">Key point: Basic frontend security hygiene for dynamic content.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">10. Why did you implement event delegation for task actions?</p>
+      <p class="a">Task items are dynamically rendered, so attaching listeners to each element repeatedly is inefficient. Event delegation on the task list captures clicks and resolves action type using data attributes.</p>
+      <p class="key">Key point: Better performance and simpler listener management.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">11. How does drag-and-drop reordering work? <span class="badge">Advanced</span></p>
+      <p class="a">On drag start, I store draggedTaskId. On drop, I identify the target task, reorder array indices, persist to localStorage, and rerender. Visual classes indicate dragging and drop target states.</p>
+      <p class="key">Key point: UI interaction mapped directly to array order.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">12. How did you design responsive behavior?</p>
+      <p class="a">The layout is mobile-first, then enhanced using media queries. Flexbox and Grid adjust components like stats and toolbar across phone, tablet, and desktop widths.</p>
+      <p class="key">Key point: Progressive enhancement for consistent UX across devices.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">13. Explain your theming strategy for light and dark mode.</p>
+      <p class="a">Colors are controlled through CSS variables in :root and [data-theme="dark"]. JavaScript toggles data-theme and stores preference in localStorage so the selected mode persists across sessions.</p>
+      <p class="key">Key point: Scalable and maintainable design token approach.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">14. How did you improve UX with micro-interactions?</p>
+      <p class="a">I added ripple button effects, toast notifications, smooth transitions, and subtle background animation. These interactions provide feedback and make the app feel polished without harming usability.</p>
+      <p class="key">Key point: Motion is purposeful, not decorative noise.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">15. What accessibility considerations were included? <span class="badge">Important</span></p>
+      <p class="a">I used semantic elements, button labels, aria-live for updates, and hidden labels for form controls. Controls remain keyboard-focusable, and status messaging is readable by assistive technologies.</p>
+      <p class="key">Key point: Usability and inclusivity are part of production readiness.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">16. What would you do to scale this app for larger datasets?</p>
+      <p class="a">I would use virtualized lists, debounced rendering for heavy operations, and move state to a more modular architecture. For persistence, I would migrate from localStorage to backend APIs with pagination.</p>
+      <p class="key">Key point: Plans for performance, architecture, and data growth.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">17. How would you test this application?</p>
+      <p class="a">I would unit test utility logic like filtering and escaping, then integration test key flows: add/edit/delete/toggle/filter and localStorage restore. Manual responsive and keyboard testing would verify UX quality.</p>
+      <p class="key">Key point: Covers logic correctness and real user interaction.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">18. What are common edge cases you handled?</p>
+      <p class="a">I handle empty input by trimming and returning early, no-op clear completed when none exist, and invalid localStorage content with safe fallback. Empty-state messaging also adapts to filter context.</p>
+      <p class="key">Key point: Defensive coding for stable behavior.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">19. If an interviewer asks for next improvements, what will you propose?</p>
+      <p class="a">I would propose due dates and priority levels, search and sorting, keyboard shortcuts, undo for delete, and cloud sync with authentication. These features build on existing architecture naturally.</p>
+      <p class="key">Key point: Shows roadmap thinking and product mindset.</p>
+    </section>
+
+    <section class="qa">
+      <p class="q">20. Why do you consider this app production-ready for a frontend portfolio? <span class="badge">Must Know</span></p>
+      <p class="a">It combines functional completeness, polished design, persistent state, responsive behavior, accessibility basics, and maintainable code structure in separate files. It demonstrates both engineering fundamentals and UX execution.</p>
+      <p class="key">Key point: Balanced demonstration of coding quality and user experience.</p>
+    </section>
+
+    <p class="footer-note">Interview tip: Practice answering each question in 45 to 90 seconds with one concrete example from your project implementation.</p>
+  </main>
+</body>
+</html>
